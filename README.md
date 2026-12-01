@@ -1,6 +1,6 @@
 # SPLOT Feature Models Repository
 
-This is the list of SPLOT models as of Sun Nov  1 03:43:37 UTC 2026. You can parse the statistics using the `statistics.json` file.
+This is the list of SPLOT models as of Tue Dec  1 13:28:01 UTC 2026. You can parse the statistics using the `statistics.json` file.
 
 ## Directory: ./splot-xml
 - **Number of files:** 1393
