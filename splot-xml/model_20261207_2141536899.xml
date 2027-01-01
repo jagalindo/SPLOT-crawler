@@ -1,0 +1,33 @@
+<!-- This model was created online using SPLOT's Feature Model Editor (http://www.splot-research.org) on Mon, Dec 7, 2026 - 3:18 PM  -->
+<feature_model name="a">
+<meta>
+<data name="description">b</data>
+<data name="creator">c</data>
+<data name="address"></data>
+<data name="email">f</data>
+<data name="phone"></data>
+<data name="website"></data>
+<data name="organization">e</data>
+<data name="department"></data>
+<data name="date"></data>
+<data name="reference"></data>
+</meta>
+<feature_tree>
+:r RedeSocial(_r)
+	:m CanalAcesso(_r_4)
+	:m Criar_conta(_r_5)
+	:m Login_Seguranca(_r_6)
+	:m Perfil_Conexoes(_r_7)
+	:m Formas_Interacao(_r_8)
+	:m Tipos_Midia(_r_9)
+	:m Meio_Cadastro(_r_10)
+		:g (_r_10_14) [1,*] 
+			: Email(_r_10_14_15)
+			: Telefone(_r_10_14_16)
+			: Google(_r_10_14_17)
+	:m Modo_Visitante(_r_11)
+	:o Site(_r_18)
+</feature_tree>
+<constraints>
+</constraints>
+</feature_model>

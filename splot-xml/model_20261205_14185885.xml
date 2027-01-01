@@ -1,0 +1,441 @@
+<!-- This model was created online using SPLOT's Feature Model Editor (http://www.splot-research.org) on Sat, Dec 5, 2026 - 8:07 PM  -->
+<feature_model name="LPSRedeSocial">
+<meta>
+<data name="description">LPS Rede Social (modelo expandido)</data>
+<data name="creator">Equipe LPS</data>
+<data name="address"></data>
+<data name="email">duduzinhooliver0@gmail.com</data>
+<data name="phone"></data>
+<data name="website"></data>
+<data name="organization">FSSS</data>
+<data name="department"></data>
+<data name="date"></data>
+<data name="reference"></data>
+</meta>
+<feature_tree>
+:r Rede Social(_RedeSocial)
+	:m Cadastrar Usuario(_CadastrarUsuario)
+		:m Forma de Cadastro(_FormaDeCadastro)
+			:g (_g_FormaDeCadastro) [1,*] 
+				: Cadastro por Email(_CadastroPorEmail)
+				: Cadastro por Telefone(_CadastroPorTelefone)
+				: Cadastro por Conta Externa(_CadastroPorContaExterna)
+		:m Confirmar Senha(_ConfirmarSenha)
+		:m Dados Cadastrais(_DadosCadastrais)
+			:m Nome Completo(_NomeCompleto)
+			:m Nome de Usuario(_NomeDeUsuario)
+			:m Data de Nascimento(_DataDeNascimento)
+			:m Aceitar Termos de Uso(_AceitarTermosDeUso)
+		:o Validacao de Senha Forte(_ValidacaoDeSenhaForte)
+		:o Escolher Interesses(_EscolherInteresses)
+		:o Importar Contatos(_ImportarContatos)
+	:m Login(_Login)
+		:m Metodo de Login(_MetodoDeLogin)
+			:g (_g_MetodoDeLogin) [1,*] 
+				: Email e Senha(_EmailESenha)
+				: Telefone e Senha(_TelefoneESenha)
+				: Login com Conta Externa(_LoginComContaExterna)
+					:g (_g_LoginComContaExterna) [1,*] 
+						: Google(_Google)
+						: Apple(_Apple)
+						: Facebook(_Facebook)
+				: Login por Biometria(_LoginPorBiometria)
+		:o Redefinir Senha(_RedefinirSenha)
+			:g (_g_RedefinirSenha) [1,*] 
+				: Redefinicao por Email(_RedefinicaoPorEmail)
+				: Redefinicao por SMS(_RedefinicaoPorSMS)
+		:o Confirmar se e Robo(_ConfirmarSeERobo)
+		:o Vinculacao de Contas(_VinculacaoDeContas)
+		:o Manter Conectado(_ManterConectado)
+		:o Multiplas Contas(_MultiplasContas)
+		:m Logout(_Logout)
+	:m Perfil de Usuario(_PerfilDeUsuario)
+		:m Configuracoes de Privacidade(_ConfiguracoesDePrivacidade)
+			:m Tipo de Conta(_TipoDeConta)
+				:g (_g_TipoDeConta) [1,*] 
+					: Conta Publica(_ContaPublica)
+					: Conta Privada(_ContaPrivada)
+			:o Quem Pode Comentar(_QuemPodeComentar)
+			:o Quem Pode Enviar Mensagens(_QuemPodeEnviarMensagens)
+			:o Quem Pode Marcar ou Mencionar(_QuemPodeMarcarOuMencionar)
+			:o Ocultar Status de Atividade(_OcultarStatusDeAtividade)
+		:m Editar Perfil(_EditarPerfil)
+			:o Foto de Perfil(_FotoDePerfil)
+			:o Foto de Capa(_FotoDeCapa)
+			:o Biografia(_Biografia)
+			:m Nome de Exibicao(_NomeDeExibicao)
+			:o Links Externos(_LinksExternos)
+		:m Conexoes(_Conexoes)
+			:m Modelo de Conexao(_ModeloDeConexao)
+				:g (_g_ModeloDeConexao) [1,1] 
+					: Seguir Unidirecional(_SeguirUnidirecional)
+						:m Seguidores(_Seguidores)
+						:m Seguindo(_Seguindo)
+						:o Solicitacoes para Seguir(_SolicitacoesParaSeguir)
+					: Amizade Bidirecional(_AmizadeBidirecional)
+						:m Lista de Amigos(_ListaDeAmigos)
+						:m Solicitacoes de Amizade(_SolicitacoesDeAmizade)
+			:o Sugestoes de Conexoes(_SugestoesDeConexoes)
+			:o Amigos Proximos(_AmigosProximos)
+		:o Selo de Verificacao(_SeloDeVerificacao)
+		:o Conta Profissional(_ContaProfissional)
+			:m Estatisticas do Perfil(_EstatisticasDoPerfil)
+			:m Categoria do Negocio(_CategoriaDoNegocio)
+			:o Botoes de Contato(_BotoesDeContato)
+		:o QR Code do Perfil(_QRCodeDoPerfil)
+	:m Seguranca(_Seguranca)
+		:m Verificacao de Conta(_VerificacaoDeConta)
+			:g (_g_VerificacaoDeConta) [1,*] 
+				: Verificacao por Email(_VerificacaoPorEmail)
+				: Verificacao por Telefone(_VerificacaoPorTelefone)
+		:o Verificacao em 2 Etapas(_VerificacaoEm2Etapas)
+			:g (_g_VerificacaoEm2Etapas) [1,*] 
+				: Codigo por SMS(_CodigoPorSMS)
+				: App Autenticador(_AppAutenticador)
+				: Codigo por Email(_CodigoPorEmail)
+		:o Bloquear Usuario(_BloquearUsuario)
+			:m Lista de Bloqueados(_ListaDeBloqueados)
+			:m Desbloquear Usuario(_DesbloquearUsuario)
+		:o Restringir Usuario(_RestringirUsuario)
+		:o Denunciar(_Denunciar)
+			:g (_g_Denunciar) [1,*] 
+				: Denunciar Perfil(_DenunciarPerfil)
+				: Denunciar Publicacao(_DenunciarPublicacao)
+				: Denunciar Comentario(_DenunciarComentario)
+				: Denunciar Mensagem(_DenunciarMensagem)
+		:o Moderacao(_Moderacao)
+			:o Moderacao Automatica(_ModeracaoAutomatica)
+				:g (_g_ModeracaoAutomatica) [1,*] 
+					: Deteccao de Spam(_DeteccaoDeSpam)
+					: Filtro de Palavras Ofensivas(_FiltroDePalavrasOfensivas)
+					: Deteccao de Conteudo Improprio(_DeteccaoDeConteudoImproprio)
+			:m Analise de Denuncias(_AnaliseDeDenuncias)
+			:m Estrategia de Moderacao(_EstrategiaDeModeracao)
+				:g (_g_EstrategiaDeModeracao) [1,1] 
+					: Premoderacao(_Premoderacao)
+					: Posmoderacao(_Posmoderacao)
+			:o Contestacao de Decisao(_ContestacaoDeDecisao)
+		:o Sessoes e Dispositivos(_SessoesEDispositivos)
+			:m Dispositivos Conectados(_DispositivosConectados)
+			:o Encerrar Sessao Remotamente(_EncerrarSessaoRemotamente)
+			:m Historico de Acesso(_HistoricoDeAcesso)
+			:o Deteccao de Login Suspeito(_DeteccaoDeLoginSuspeito)
+	:m Tipo de Midia(_TipoDeMidia)
+		:g (_g_TipoDeMidia) [1,*] 
+			: Texto(_Texto)
+			: Imagem(_Imagem)
+			: Audio(_Audio)
+			: Video(_Video)
+			: GIF(_GIF)
+	:o Videos(_Videos)
+		:m Formatos de Video(_FormatosDeVideo)
+			:g (_g_FormatosDeVideo) [1,*] 
+				: Videos Curtos(_VideosCurtos)
+					:m Aba de Videos Curtos(_AbaDeVideosCurtos)
+					:o Remix de Videos(_RemixDeVideos)
+				: Videos Longos(_VideosLongos)
+				: Transmissao ao Vivo(_TransmissaoAoVivo)
+					:m Contador de Espectadores(_ContadorDeEspectadores)
+					:o Comentarios ao Vivo(_ComentariosAoVivo)
+					:o Convidar Participante(_ConvidarParticipante)
+					:o Salvar Transmissao(_SalvarTransmissao)
+		:o Reproducao Automatica(_ReproducaoAutomatica)
+		:o Contagem de Visualizacoes(_ContagemDeVisualizacoes)
+	:o Edicao de Midia(_EdicaoDeMidia)
+		:g (_g_EdicaoDeMidia) [1,*] 
+			: Filtros(_Filtros)
+			: Ajustes de Imagem(_AjustesDeImagem)
+			: Texto sobre a Midia(_TextoSobreAMidia)
+			: Stickers e GIFs(_StickersEGIFs)
+			: Edicao de Video(_EdicaoDeVideo)
+				:m Cortar Trechos(_CortarTrechos)
+				:o Ajustar Velocidade(_AjustarVelocidade)
+				:o Transicoes(_Transicoes)
+			: Trilha Sonora(_TrilhaSonora)
+			: Efeitos de Realidade Aumentada(_EfeitosDeRealidadeAumentada)
+	:o Story(_Story)
+		:m Publicar Story(_PublicarStory)
+		:m Visualizar Stories(_VisualizarStories)
+		:m Expiracao em 24 Horas(_ExpiracaoEm24Horas)
+		:o Interacoes no Story(_InteracoesNoStory)
+			:g (_g_InteracoesNoStory) [1,*] 
+				: Responder Story(_ResponderStory)
+				: Reagir ao Story(_ReagirAoStory)
+		:o Stickers Interativos(_StickersInterativos)
+			:g (_g_StickersInterativos) [1,*] 
+				: Enquete(_Enquete)
+				: Caixa de Perguntas(_CaixaDePerguntas)
+				: Contagem Regressiva(_ContagemRegressiva)
+				: Sticker de Link(_StickerDeLink)
+		:o Controle de Visualizacao(_ControleDeVisualizacao)
+			:o Lista de Visualizadores(_ListaDeVisualizadores)
+			:o Ocultar Story de Usuarios(_OcultarStoryDeUsuarios)
+			:o Story para Amigos Proximos(_StoryParaAmigosProximos)
+		:o Destaques(_Destaques)
+	:m Feed(_Feed)
+		:m Ver Publicacoes(_VerPublicacoes)
+			:m Publicacoes de Conexoes(_PublicacoesDeConexoes)
+			:o Publicacoes Recomendadas(_PublicacoesRecomendadas)
+			:m Ordenacao Padrao(_OrdenacaoPadrao)
+				:g (_g_OrdenacaoPadrao) [1,1] 
+					: Mais Recentes(_MaisRecentes)
+					: Mais Relevantes(_MaisRelevantes)
+		:m Postar(_Postar)
+			:m Compor Publicacao(_ComporPublicacao)
+				:o Legenda(_Legenda)
+				:o Hashtags(_Hashtags)
+				:o Adicionar Localizacao(_AdicionarLocalizacao)
+				:o Carrossel de Midias(_CarrosselDeMidias)
+				:o Marcacoes(_Marcacoes)
+					:g (_g_Marcacoes) [1,*] 
+						: Marcar Pessoas na Midia(_MarcarPessoasNaMidia)
+						: Mencionar Usuarios(_MencionarUsuarios)
+				:o Publico da Publicacao(_PublicoDaPublicacao)
+					:g (_g_PublicoDaPublicacao) [1,*] 
+						: Todos(_Todos)
+						: Somente Conexoes(_SomenteConexoes)
+						: Somente Amigos Proximos(_SomenteAmigosProximos)
+			:m Gerenciar Publicacao(_GerenciarPublicacao)
+				:o Editar Publicacao(_EditarPublicacao)
+				:m Excluir Publicacao(_ExcluirPublicacao)
+				:o Fixar no Perfil(_FixarNoPerfil)
+				:o Arquivar Publicacao(_ArquivarPublicacao)
+			:o Agendar Publicacao(_AgendarPublicacao)
+			:o Rascunhos(_Rascunhos)
+		:o Comentar(_Comentar)
+			:o Responder Comentario(_ResponderComentario)
+			:o Curtir Comentario(_CurtirComentario)
+			:m Excluir Comentario(_ExcluirComentario)
+			:o Fixar Comentario(_FixarComentario)
+			:o Desativar Comentarios(_DesativarComentarios)
+		:o Compartilhar(_Compartilhar)
+			:g (_g_Compartilhar) [1,*] 
+				: Compartilhar no Story(_CompartilharNoStory)
+				: Enviar por Mensagem(_EnviarPorMensagem)
+				: Copiar Link(_CopiarLink)
+				: Compartilhar em Outras Redes(_CompartilharEmOutrasRedes)
+		:o Curtir(_Curtir)
+			:o Reacoes Variadas(_ReacoesVariadas)
+			:o Ver Quem Curtiu(_VerQuemCurtiu)
+			:o Ocultar Contagem de Curtidas(_OcultarContagemDeCurtidas)
+		:o Personalizacao do Feed(_PersonalizacaoDoFeed)
+			:o Silenciar Perfis(_SilenciarPerfis)
+			:o Ocultar Publicacao(_OcultarPublicacao)
+			:o Nao Tenho Interesse(_NaoTenhoInteresse)
+			:o Perfis Favoritos(_PerfisFavoritos)
+	:o Galeria(_Galeria)
+		:g (_g_Galeria) [1,*] 
+			: Salvas(_Salvas)
+				:o Colecoes(_Colecoes)
+					:m Criar Colecao(_CriarColecao)
+					:o Colecao Colaborativa(_ColecaoColaborativa)
+			: Republicar(_Republicar)
+			: Arquivados(_Arquivados)
+				:g (_g_Arquivados) [1,*] 
+					: Publicacoes Arquivadas(_PublicacoesArquivadas)
+					: Stories Arquivados(_StoriesArquivados)
+			: Publicacoes Curtidas(_PublicacoesCurtidas)
+			: Publicacoes com Marcacao(_PublicacoesComMarcacao)
+	:o Chat(_Chat)
+		:m Tipo de Conversa(_TipoDeConversa)
+			:g (_g_TipoDeConversa) [1,*] 
+				: Conversa Individual(_ConversaIndividual)
+				: Conversa em Grupo(_ConversaEmGrupo)
+					:m Gerenciar Participantes(_GerenciarParticipantes)
+					:o Administradores do Grupo(_AdministradoresDoGrupo)
+		:m Conteudo da Mensagem(_ConteudoDaMensagem)
+			:g (_g_ConteudoDaMensagem) [1,*] 
+				: Mensagem de Texto(_MensagemDeTexto)
+				: Enviar Imagem(_EnviarImagem)
+				: Enviar Video(_EnviarVideo)
+				: Mensagem de Voz(_MensagemDeVoz)
+				: Enviar Arquivo(_EnviarArquivo)
+				: Figurinhas(_Figurinhas)
+		:o Chamadas(_Chamadas)
+			:g (_g_Chamadas) [1,*] 
+				: Chamada de Voz(_ChamadaDeVoz)
+				: Chamada de Video(_ChamadaDeVideo)
+		:o Status da Mensagem(_StatusDaMensagem)
+			:o Confirmacao de Leitura(_ConfirmacaoDeLeitura)
+			:o Indicador de Digitacao(_IndicadorDeDigitacao)
+			:o Status Online(_StatusOnline)
+		:o Gerenciar Mensagens(_GerenciarMensagens)
+			:m Apagar Mensagem(_ApagarMensagem)
+			:o Editar Mensagem(_EditarMensagem)
+			:o Encaminhar Mensagem(_EncaminharMensagem)
+			:o Responder Mensagem(_ResponderMensagem)
+			:o Reagir a Mensagem(_ReagirAMensagem)
+		:o Mensagens Temporarias(_MensagensTemporarias)
+		:o Solicitacoes de Mensagem(_SolicitacoesDeMensagem)
+		:o Criptografia de Ponta a Ponta(_CriptografiaDePontaAPonta)
+		:o Silenciar Conversa(_SilenciarConversa)
+	:o Comunidades(_Comunidades)
+		:m Criar Comunidade(_CriarComunidade)
+		:m Privacidade da Comunidade(_PrivacidadeDaComunidade)
+			:g (_g_PrivacidadeDaComunidade) [1,*] 
+				: Comunidade Publica(_ComunidadePublica)
+				: Comunidade Privada(_ComunidadePrivada)
+		:m Gerenciar Membros(_GerenciarMembros)
+			:m Remover Membros(_RemoverMembros)
+			:o Aprovar Entrada(_AprovarEntrada)
+			:o Nomear Moderadores(_NomearModeradores)
+		:m Publicar na Comunidade(_PublicarNaComunidade)
+		:o Regras da Comunidade(_RegrasDaComunidade)
+		:o Eventos da Comunidade(_EventosDaComunidade)
+		:o Chat da Comunidade(_ChatDaComunidade)
+	:m Notificacoes(_Notificacoes)
+		:m Canal de Notificacao(_CanalDeNotificacao)
+			:g (_g_CanalDeNotificacao) [1,*] 
+				: Notificacao no App(_NotificacaoNoApp)
+				: Notificacao Push(_NotificacaoPush)
+				: Notificacao por Email(_NotificacaoPorEmail)
+				: Notificacao por SMS(_NotificacaoPorSMS)
+		:m Eventos Notificados(_EventosNotificados)
+			:g (_g_EventosNotificados) [1,*] 
+				: Novo Seguidor(_NovoSeguidor)
+				: Nova Curtida(_NovaCurtida)
+				: Novo Comentario(_NovoComentario)
+				: Nova Mensagem(_NovaMensagem)
+				: Nova Mencao(_NovaMencao)
+				: Inicio de Transmissao ao Vivo(_InicioDeTransmissaoAoVivo)
+				: Alerta de Seguranca(_AlertaDeSeguranca)
+		:o Preferencias de Notificacao(_PreferenciasDeNotificacao)
+			:o Silenciar Temporariamente(_SilenciarTemporariamente)
+			:o Personalizar por Tipo(_PersonalizarPorTipo)
+	:o Pesquisar(_Pesquisar)
+		:m Tipo de Busca(_TipoDeBusca)
+			:g (_g_TipoDeBusca) [1,*] 
+				: Buscar Usuarios(_BuscarUsuarios)
+				: Buscar Publicacoes(_BuscarPublicacoes)
+				: Buscar Hashtags(_BuscarHashtags)
+				: Buscar Locais(_BuscarLocais)
+				: Buscar Comunidades(_BuscarComunidades)
+		:o Historico de Pesquisa(_HistoricoDePesquisa)
+			:m Limpar Historico(_LimparHistorico)
+		:o Sugestoes Automaticas(_SugestoesAutomaticas)
+		:o Explorar(_Explorar)
+			:g (_g_Explorar) [1,*] 
+				: Conteudos em Alta(_ConteudosEmAlta)
+				: Explorar por Categoria(_ExplorarPorCategoria)
+		:o Filtros de Pesquisa(_FiltrosDePesquisa)
+	:m Configuracoes(_Configuracoes)
+		:o Tema(_Tema)
+			:g (_g_Tema) [1,*] 
+				: Tema Claro(_TemaClaro)
+				: Tema Escuro(_TemaEscuro)
+				: Tema do Sistema(_TemaDoSistema)
+		:m Idioma(_Idioma)
+			:g (_g_Idioma) [1,*] 
+				: Portugues(_Portugues)
+				: Ingles(_Ingles)
+				: Espanhol(_Espanhol)
+		:o Preferencias de Conteudo(_PreferenciasDeConteudo)
+			:o Filtro de Conteudo Sensivel(_FiltroDeConteudoSensivel)
+			:o Palavras Silenciadas(_PalavrasSilenciadas)
+			:o Gerenciar Interesses(_GerenciarInteresses)
+		:m Gerenciamento da Conta(_GerenciamentoDaConta)
+			:m Alterar Senha(_AlterarSenha)
+			:m Alterar Email ou Telefone(_AlterarEmailOuTelefone)
+			:o Desativar Conta Temporariamente(_DesativarContaTemporariamente)
+			:m Excluir Conta(_ExcluirConta)
+			:m Baixar Meus Dados(_BaixarMeusDados)
+		:o Bemestar Digital(_BemestarDigital)
+			:m Painel de Tempo de Uso(_PainelDeTempoDeUso)
+			:o Limite Diario de Uso(_LimiteDiarioDeUso)
+			:o Lembrete de Pausa(_LembreteDePausa)
+		:o Economia de Dados(_EconomiaDeDados)
+		:o Central de Ajuda(_CentralDeAjuda)
+			:g (_g_CentralDeAjuda) [1,*] 
+				: Perguntas Frequentes(_PerguntasFrequentes)
+				: Relatar Problema(_RelatarProblema)
+	:o Acessibilidade(_Acessibilidade)
+		:g (_g_Acessibilidade) [1,*] 
+			: Descricao de Imagens(_DescricaoDeImagens)
+				:g (_g_DescricaoDeImagens) [1,*] 
+					: Texto Alternativo Manual(_TextoAlternativoManual)
+					: Descricao Automatica(_DescricaoAutomatica)
+			: Legendas Automaticas(_LegendasAutomaticas)
+			: Transcricao de Audio(_TranscricaoDeAudio)
+			: Leitor de Tela(_LeitorDeTela)
+			: Ajuste do Tamanho da Fonte(_AjusteDoTamanhoDaFonte)
+			: Alto Contraste(_AltoContraste)
+			: Reduzir Animacoes(_ReduzirAnimacoes)
+			: Navegacao por Teclado(_NavegacaoPorTeclado)
+	:m Tipo de Acesso(_TipoDeAcesso)
+		:g (_g_TipoDeAcesso) [1,*] 
+			: Web(_Web)
+			: App(_App)
+				:g (_g_App) [1,*] 
+					: Android(_Android)
+					: iOS(_IOS)
+</feature_tree>
+<constraints>
+constraint_43:~_EnviarVideo or _Video
+constraint_42:~_EnviarImagem or _Imagem
+constraint_45:~_Figurinhas or _GIF
+constraint_44:~_MensagemDeVoz or _Audio
+constraint_47:~_ChatDaComunidade or _ConversaEmGrupo
+constraint_46:~_AprovarEntrada or _ComunidadePrivada
+constraint_49:~_NotificacaoPorEmail or _VerificacaoPorEmail
+constraint_48:~_NotificacaoPush or _App
+constraint_17:~_SolicitacoesParaSeguir or _ContaPrivada
+constraint_18:~_ContaProfissional or _ContaPublica
+constraint_19:~_CodigoPorSMS or _VerificacaoPorTelefone
+constraint_50:~_NotificacaoPorSMS or _VerificacaoPorTelefone
+constraint_51:~_NovoSeguidor or _SeguirUnidirecional
+constraint_52:~_NovaCurtida or _Curtir
+constraint_10:~_LoginPorBiometria or _App
+constraint_11:~_QuemPodeComentar or _Comentar
+constraint_12:~_QuemPodeEnviarMensagens or _Chat
+constraint_13:~_QuemPodeMarcarOuMencionar or _Marcacoes
+constraint_14:~_OcultarStatusDeAtividade or _StatusOnline
+constraint_15:~_FotoDePerfil or _Imagem
+constraint_16:~_FotoDeCapa or _Imagem
+constraint_39:~_StoriesArquivados or _Story
+constraint_30:~_ResponderStory or _Chat
+constraint_34:~_ArquivarPublicacao or _PublicacoesArquivadas
+constraint_33:~_SomenteAmigosProximos or _AmigosProximos
+constraint_32:~_Destaques or _StoriesArquivados
+constraint_31:~_StoryParaAmigosProximos or _AmigosProximos
+constraint_38:~_NaoTenhoInteresse or _PublicacoesRecomendadas
+constraint_37:~_EnviarPorMensagem or _Chat
+constraint_36:~_CompartilharNoStory or _Story
+constraint_35:~_CurtirComentario or _Curtir
+constraint_28:~_TrilhaSonora or _Audio
+constraint_29:~_EfeitosDeRealidadeAumentada or _App
+constraint_40:~_PublicacoesCurtidas or _Curtir
+constraint_41:~_PublicacoesComMarcacao or _MarcarPessoasNaMidia
+constraint_22:~_DenunciarMensagem or _Chat
+constraint_23:~_Premoderacao or _ModeracaoAutomatica
+constraint_20:~_CodigoPorEmail or _VerificacaoPorEmail
+constraint_21:~_DenunciarComentario or _Comentar
+constraint_26:~_StickersEGIFs or _GIF
+constraint_27:~_EdicaoDeVideo or _Video
+constraint_24:~_Videos or _Video
+constraint_25:~_SalvarTransmissao or _VideosLongos
+constraint_1:~_Story or _Imagem
+constraint_65:~_TranscricaoDeAudio or _Audio
+constraint_64:~_LegendasAutomaticas or _Video
+constraint_67:~_Premoderacao or ~_TransmissaoAoVivo
+constraint_66:~_NavegacaoPorTeclado or _Web
+constraint_8:~_RedefinicaoPorEmail or _VerificacaoPorEmail
+constraint_9:~_RedefinicaoPorSMS or _VerificacaoPorTelefone
+constraint_6:~_CadastroPorContaExterna or _LoginComContaExterna
+constraint_7:~_LoginComContaExterna or _VinculacaoDeContas
+constraint_4:~_CadastroPorTelefone or _VerificacaoPorTelefone
+constraint_5:~_Republicar or _Compartilhar
+constraint_2:~_Moderacao or _Denunciar
+constraint_3:~_CadastroPorEmail or _VerificacaoPorEmail
+constraint_59:~_BuscarComunidades or _Comunidades
+constraint_58:~_BuscarLocais or _AdicionarLocalizacao
+constraint_57:~_BuscarHashtags or _Hashtags
+constraint_56:~_InicioDeTransmissaoAoVivo or _TransmissaoAoVivo
+constraint_55:~_NovaMencao or _MencionarUsuarios
+constraint_54:~_NovaMensagem or _Chat
+constraint_53:~_NovoComentario or _Comentar
+constraint_62:~_EconomiaDeDados or _App
+constraint_63:~_DescricaoDeImagens or _Imagem
+constraint_60:~_FiltroDeConteudoSensivel or _DeteccaoDeConteudoImproprio
+constraint_61:~_GerenciarInteresses or _EscolherInteresses
+</constraints>
+</feature_model>

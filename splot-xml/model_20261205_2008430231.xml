@@ -1,0 +1,71 @@
+<!-- This model was created online using SPLOT's Feature Model Editor (http://www.splot-research.org) on Sat, Dec 5, 2026 - 8:26 PM  -->
+<feature_model name="LPS Rede Social">
+<meta>
+<data name="description">Modelo de features de uma linha de produtos de software para rede social</data>
+<data name="creator">herick,karine, laura,michele,pedro e vinicius</data>
+<data name="address"></data>
+<data name="email">karine.santos2598@gmail.com</data>
+<data name="phone">75988084118</data>
+<data name="website"></data>
+<data name="organization">faculdade santissimo sacramento</data>
+<data name="department"></data>
+<data name="date">05/12/2026</data>
+<data name="reference"></data>
+</meta>
+<feature_tree>
+:r LPSRedeSocial(_r)
+	:m cadastrar usuario(_r_2)
+		:m forma_de_cadastro(_r_2_20)
+			:g (_r_2_20_33) [1,*] 
+				: cadastro-por-email(_r_2_20_33_34)
+				: telefone(_r_2_20_33_39)
+				: conta_externa(_r_2_20_33_40)
+		:m dados_cadastrais(_r_2_21)
+			:m nomeCompleto(_r_2_21_30)
+			:m nome-de-usuario(_r_2_21_31)
+			:m data_de_nascimento(_r_2_21_32)
+		:m aceitar_termos_de_uso(_r_2_22)
+		:o confirmar_senha(_r_2_23)
+		:o validacao_de_senha_forte(_r_2_25)
+		:o escolher_interesses(_r_2_27)
+		:o importar_contatos(_r_2_29)
+	:m login(_r_3)
+		:m metodo_de_login(_r_3_41)
+			:g (_r_3_41_51) [1,*] 
+				: email-e-senha(_r_3_41_51_52)
+				: telefone-e-senha(_r_3_41_51_53)
+				: login-contas-externa(_r_3_41_51_54)
+					:g (_r_3_41_51_54_56) [1,*] 
+						: google(_r_3_41_51_54_56_57)
+						: apple(_r_3_41_51_54_56_58)
+						: facebook(_r_3_41_51_54_56_59)
+				: login-com-biometria(_r_3_41_51_55)
+		:m logout(_r_3_42)
+		:o redefinirSenha(_r_3_43)
+			:g (_r_3_43_48) [1,*] 
+				: porEmail(_r_3_43_48_49)
+				: porSMS(_r_3_43_48_50)
+		:o confirmacao_se_e_robo(_r_3_44)
+		:o vinculcao_de_contas(_r_3_45)
+		:o manter_conectado(_r_3_46)
+		:o multiplas_contas(_r_3_47)
+	:m perfil de usuario(_r_4)
+	:m seguranca(_r_5)
+	:m tipo de midia(_r_6)
+	:o videos e transmicoes(_r_7)
+	:o edicaoDevideo(_r_8)
+	:o story(_r_9)
+	:m feed(_r_10)
+	:o galeria(_r_11)
+	:o chat(_r_12)
+	:o comunidades(_r_13)
+	:m notificacoes(_r_14)
+	:o pesquisar(_r_15)
+	:m configuracoes(_r_16)
+	:o acessibilidade(_r_17)
+	:m tipo_de_acesso(_r_18)
+</feature_tree>
+<constraints>
+constraint_1:_r
+</constraints>
+</feature_model>

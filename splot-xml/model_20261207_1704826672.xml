@@ -1,0 +1,72 @@
+<!-- This model was created online using SPLOT's Feature Model Editor (http://www.splot-research.org) on Mon, Dec 7, 2026 - 6:13 PM  -->
+<feature_model name="Rede social">
+<meta>
+<data name="description">modelo de uma rede social</data>
+<data name="creator">Cristian</data>
+<data name="address"></data>
+<data name="email">cristiansantosribeiro0110@gmail.com</data>
+<data name="phone"></data>
+<data name="website"></data>
+<data name="organization">.</data>
+<data name="department"></data>
+<data name="date"></data>
+<data name="reference"></data>
+</meta>
+<feature_tree>
+:r REDE SOCIAL(_r)
+	:m cadastrousuario(_r_1)
+		:m MetodoCadastro(_r_1_10)
+			:g (_r_1_10_18) [1,1] 
+				: Email(_r_1_10_18_19)
+				: Telefone(_r_1_10_18_24)
+		:o ConfirmarSenha(_r_1_11)
+	:m seguranca(_r_2)
+		:o Verificacaoduasetapas(_r_2_25)
+		:o Verificacaodeconta(_r_2_26)
+		:o RedefinirSenha(_r_2_27)
+		:o VerificacaoTelefone(_r_2_28)
+		:o VerificacaoEmail(_r_2_30)
+		:o VerificacaoAntiRobo(_r_2_31)
+	:m Perfil(_r_3)
+		:o InfoPessoais(_r_3_32)
+		:o FotodePerfil(_r_3_33)
+		:o Privacidade(_r_3_34)
+		:o ControledeAcesso(_r_3_36)
+	:m Publicacoes(_r_4)
+		:o Feed(_r_4_37)
+		:o Postar(_r_4_38)
+		:o Stories(_r_4_39)
+		:o TiposdeMidia(_r_4_40)
+			:g (_r_4_40_42) [1,*] 
+				: Texto(_r_4_40_42_43)
+				: imagem(_r_4_40_42_44)
+				: Audio(_r_4_40_42_45)
+				: Video(_r_4_40_42_46)
+		:o TransmissoesAoVivo(_r_4_41)
+	:o Interacoes(_r_5)
+		:o Curtir(_r_5_47)
+		:o Comentar(_r_5_48)
+		:o Compartilhar(_r_5_49)
+	:o Galeria(_r_6)
+		:o Salvas(_r_6_50)
+		:o Publicadas(_r_6_51)
+		:o Arquivadas(_r_6_52)
+	:o Comunicacao(_r_7)
+		:o Chat(_r_7_53)
+		:o Mensagens(_r_7_54)
+		:o Notificacoes(_r_7_55)
+	:o Pesquisa(_r_8)
+		:o Pesquisar(_r_8_56)
+	:m Plataforma(_r_9)
+		:m Web(_r_9_59)
+		:o app(_r_9_60)
+</feature_tree>
+<constraints>
+constraint_1:_r_2_26 or ~_r_2_27
+constraint_6:_r_6_51 or ~_r_6_52
+constraint_4:_r_1_10_18_24 or ~_r_2_28
+constraint_5:_r_4_40_42_43 or ~_r_5_48
+constraint_2:~_r_2_25 or _r_2_26
+constraint_3:_r_1_10_18_19 or ~_r_2_30
+</constraints>
+</feature_model>

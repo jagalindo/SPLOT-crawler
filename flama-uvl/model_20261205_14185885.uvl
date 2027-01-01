@@ -1,0 +1,620 @@
+features
+	_RedeSocial 
+		mandatory
+			_CadastrarUsuario 
+				mandatory
+					_FormaDeCadastro 
+						or
+							_CadastroPorEmail 
+							_CadastroPorTelefone 
+							_CadastroPorContaExterna 
+				mandatory
+					_ConfirmarSenha 
+				mandatory
+					_DadosCadastrais 
+						mandatory
+							_NomeCompleto 
+						mandatory
+							_NomeDeUsuario 
+						mandatory
+							_DataDeNascimento 
+						mandatory
+							_AceitarTermosDeUso 
+				optional
+					_ValidacaoDeSenhaForte 
+				optional
+					_EscolherInteresses 
+				optional
+					_ImportarContatos 
+		mandatory
+			_Login 
+				mandatory
+					_MetodoDeLogin 
+						or
+							_EmailESenha 
+							_TelefoneESenha 
+							_LoginComContaExterna 
+								or
+									_Google 
+									_Apple 
+									_Facebook 
+							_LoginPorBiometria 
+				optional
+					_RedefinirSenha 
+						or
+							_RedefinicaoPorEmail 
+							_RedefinicaoPorSMS 
+				optional
+					_ConfirmarSeERobo 
+				optional
+					_VinculacaoDeContas 
+				optional
+					_ManterConectado 
+				optional
+					_MultiplasContas 
+				mandatory
+					_Logout 
+		mandatory
+			_PerfilDeUsuario 
+				mandatory
+					_ConfiguracoesDePrivacidade 
+						mandatory
+							_TipoDeConta 
+								or
+									_ContaPublica 
+									_ContaPrivada 
+						optional
+							_QuemPodeComentar 
+						optional
+							_QuemPodeEnviarMensagens 
+						optional
+							_QuemPodeMarcarOuMencionar 
+						optional
+							_OcultarStatusDeAtividade 
+				mandatory
+					_EditarPerfil 
+						optional
+							_FotoDePerfil 
+						optional
+							_FotoDeCapa 
+						optional
+							_Biografia 
+						mandatory
+							_NomeDeExibicao 
+						optional
+							_LinksExternos 
+				mandatory
+					_Conexoes 
+						mandatory
+							_ModeloDeConexao 
+								alternative
+									_SeguirUnidirecional 
+										mandatory
+											_Seguidores 
+										mandatory
+											_Seguindo 
+										optional
+											_SolicitacoesParaSeguir 
+									_AmizadeBidirecional 
+										mandatory
+											_ListaDeAmigos 
+										mandatory
+											_SolicitacoesDeAmizade 
+						optional
+							_SugestoesDeConexoes 
+						optional
+							_AmigosProximos 
+				optional
+					_SeloDeVerificacao 
+				optional
+					_ContaProfissional 
+						mandatory
+							_EstatisticasDoPerfil 
+						mandatory
+							_CategoriaDoNegocio 
+						optional
+							_BotoesDeContato 
+				optional
+					_QRCodeDoPerfil 
+		mandatory
+			_Seguranca 
+				mandatory
+					_VerificacaoDeConta 
+						or
+							_VerificacaoPorEmail 
+							_VerificacaoPorTelefone 
+				optional
+					_VerificacaoEm2Etapas 
+						or
+							_CodigoPorSMS 
+							_AppAutenticador 
+							_CodigoPorEmail 
+				optional
+					_BloquearUsuario 
+						mandatory
+							_ListaDeBloqueados 
+						mandatory
+							_DesbloquearUsuario 
+				optional
+					_RestringirUsuario 
+				optional
+					_Denunciar 
+						or
+							_DenunciarPerfil 
+							_DenunciarPublicacao 
+							_DenunciarComentario 
+							_DenunciarMensagem 
+				optional
+					_Moderacao 
+						optional
+							_ModeracaoAutomatica 
+								or
+									_DeteccaoDeSpam 
+									_FiltroDePalavrasOfensivas 
+									_DeteccaoDeConteudoImproprio 
+						mandatory
+							_AnaliseDeDenuncias 
+						mandatory
+							_EstrategiaDeModeracao 
+								alternative
+									_Premoderacao 
+									_Posmoderacao 
+						optional
+							_ContestacaoDeDecisao 
+				optional
+					_SessoesEDispositivos 
+						mandatory
+							_DispositivosConectados 
+						optional
+							_EncerrarSessaoRemotamente 
+						mandatory
+							_HistoricoDeAcesso 
+						optional
+							_DeteccaoDeLoginSuspeito 
+		mandatory
+			_TipoDeMidia 
+				or
+					_Texto 
+					_Imagem 
+					_Audio 
+					_Video 
+					_GIF 
+		optional
+			_Videos 
+				mandatory
+					_FormatosDeVideo 
+						or
+							_VideosCurtos 
+								mandatory
+									_AbaDeVideosCurtos 
+								optional
+									_RemixDeVideos 
+							_VideosLongos 
+							_TransmissaoAoVivo 
+								mandatory
+									_ContadorDeEspectadores 
+								optional
+									_ComentariosAoVivo 
+								optional
+									_ConvidarParticipante 
+								optional
+									_SalvarTransmissao 
+				optional
+					_ReproducaoAutomatica 
+				optional
+					_ContagemDeVisualizacoes 
+		optional
+			_EdicaoDeMidia 
+				or
+					_Filtros 
+					_AjustesDeImagem 
+					_TextoSobreAMidia 
+					_StickersEGIFs 
+					_EdicaoDeVideo 
+						mandatory
+							_CortarTrechos 
+						optional
+							_AjustarVelocidade 
+						optional
+							_Transicoes 
+					_TrilhaSonora 
+					_EfeitosDeRealidadeAumentada 
+		optional
+			_Story 
+				mandatory
+					_PublicarStory 
+				mandatory
+					_VisualizarStories 
+				mandatory
+					_ExpiracaoEm24Horas 
+				optional
+					_InteracoesNoStory 
+						or
+							_ResponderStory 
+							_ReagirAoStory 
+				optional
+					_StickersInterativos 
+						or
+							_Enquete 
+							_CaixaDePerguntas 
+							_ContagemRegressiva 
+							_StickerDeLink 
+				optional
+					_ControleDeVisualizacao 
+						optional
+							_ListaDeVisualizadores 
+						optional
+							_OcultarStoryDeUsuarios 
+						optional
+							_StoryParaAmigosProximos 
+				optional
+					_Destaques 
+		mandatory
+			_Feed 
+				mandatory
+					_VerPublicacoes 
+						mandatory
+							_PublicacoesDeConexoes 
+						optional
+							_PublicacoesRecomendadas 
+						mandatory
+							_OrdenacaoPadrao 
+								alternative
+									_MaisRecentes 
+									_MaisRelevantes 
+				mandatory
+					_Postar 
+						mandatory
+							_ComporPublicacao 
+								optional
+									_Legenda 
+								optional
+									_Hashtags 
+								optional
+									_AdicionarLocalizacao 
+								optional
+									_CarrosselDeMidias 
+								optional
+									_Marcacoes 
+										or
+											_MarcarPessoasNaMidia 
+											_MencionarUsuarios 
+								optional
+									_PublicoDaPublicacao 
+										or
+											_Todos 
+											_SomenteConexoes 
+											_SomenteAmigosProximos 
+						mandatory
+							_GerenciarPublicacao 
+								optional
+									_EditarPublicacao 
+								mandatory
+									_ExcluirPublicacao 
+								optional
+									_FixarNoPerfil 
+								optional
+									_ArquivarPublicacao 
+						optional
+							_AgendarPublicacao 
+						optional
+							_Rascunhos 
+				optional
+					_Comentar 
+						optional
+							_ResponderComentario 
+						optional
+							_CurtirComentario 
+						mandatory
+							_ExcluirComentario 
+						optional
+							_FixarComentario 
+						optional
+							_DesativarComentarios 
+				optional
+					_Compartilhar 
+						or
+							_CompartilharNoStory 
+							_EnviarPorMensagem 
+							_CopiarLink 
+							_CompartilharEmOutrasRedes 
+				optional
+					_Curtir 
+						optional
+							_ReacoesVariadas 
+						optional
+							_VerQuemCurtiu 
+						optional
+							_OcultarContagemDeCurtidas 
+				optional
+					_PersonalizacaoDoFeed 
+						optional
+							_SilenciarPerfis 
+						optional
+							_OcultarPublicacao 
+						optional
+							_NaoTenhoInteresse 
+						optional
+							_PerfisFavoritos 
+		optional
+			_Galeria 
+				or
+					_Salvas 
+						optional
+							_Colecoes 
+								mandatory
+									_CriarColecao 
+								optional
+									_ColecaoColaborativa 
+					_Republicar 
+					_Arquivados 
+						or
+							_PublicacoesArquivadas 
+							_StoriesArquivados 
+					_PublicacoesCurtidas 
+					_PublicacoesComMarcacao 
+		optional
+			_Chat 
+				mandatory
+					_TipoDeConversa 
+						or
+							_ConversaIndividual 
+							_ConversaEmGrupo 
+								mandatory
+									_GerenciarParticipantes 
+								optional
+									_AdministradoresDoGrupo 
+				mandatory
+					_ConteudoDaMensagem 
+						or
+							_MensagemDeTexto 
+							_EnviarImagem 
+							_EnviarVideo 
+							_MensagemDeVoz 
+							_EnviarArquivo 
+							_Figurinhas 
+				optional
+					_Chamadas 
+						or
+							_ChamadaDeVoz 
+							_ChamadaDeVideo 
+				optional
+					_StatusDaMensagem 
+						optional
+							_ConfirmacaoDeLeitura 
+						optional
+							_IndicadorDeDigitacao 
+						optional
+							_StatusOnline 
+				optional
+					_GerenciarMensagens 
+						mandatory
+							_ApagarMensagem 
+						optional
+							_EditarMensagem 
+						optional
+							_EncaminharMensagem 
+						optional
+							_ResponderMensagem 
+						optional
+							_ReagirAMensagem 
+				optional
+					_MensagensTemporarias 
+				optional
+					_SolicitacoesDeMensagem 
+				optional
+					_CriptografiaDePontaAPonta 
+				optional
+					_SilenciarConversa 
+		optional
+			_Comunidades 
+				mandatory
+					_CriarComunidade 
+				mandatory
+					_PrivacidadeDaComunidade 
+						or
+							_ComunidadePublica 
+							_ComunidadePrivada 
+				mandatory
+					_GerenciarMembros 
+						mandatory
+							_RemoverMembros 
+						optional
+							_AprovarEntrada 
+						optional
+							_NomearModeradores 
+				mandatory
+					_PublicarNaComunidade 
+				optional
+					_RegrasDaComunidade 
+				optional
+					_EventosDaComunidade 
+				optional
+					_ChatDaComunidade 
+		mandatory
+			_Notificacoes 
+				mandatory
+					_CanalDeNotificacao 
+						or
+							_NotificacaoNoApp 
+							_NotificacaoPush 
+							_NotificacaoPorEmail 
+							_NotificacaoPorSMS 
+				mandatory
+					_EventosNotificados 
+						or
+							_NovoSeguidor 
+							_NovaCurtida 
+							_NovoComentario 
+							_NovaMensagem 
+							_NovaMencao 
+							_InicioDeTransmissaoAoVivo 
+							_AlertaDeSeguranca 
+				optional
+					_PreferenciasDeNotificacao 
+						optional
+							_SilenciarTemporariamente 
+						optional
+							_PersonalizarPorTipo 
+		optional
+			_Pesquisar 
+				mandatory
+					_TipoDeBusca 
+						or
+							_BuscarUsuarios 
+							_BuscarPublicacoes 
+							_BuscarHashtags 
+							_BuscarLocais 
+							_BuscarComunidades 
+				optional
+					_HistoricoDePesquisa 
+						mandatory
+							_LimparHistorico 
+				optional
+					_SugestoesAutomaticas 
+				optional
+					_Explorar 
+						or
+							_ConteudosEmAlta 
+							_ExplorarPorCategoria 
+				optional
+					_FiltrosDePesquisa 
+		mandatory
+			_Configuracoes 
+				optional
+					_Tema 
+						or
+							_TemaClaro 
+							_TemaEscuro 
+							_TemaDoSistema 
+				mandatory
+					_Idioma 
+						or
+							_Portugues 
+							_Ingles 
+							_Espanhol 
+				optional
+					_PreferenciasDeConteudo 
+						optional
+							_FiltroDeConteudoSensivel 
+						optional
+							_PalavrasSilenciadas 
+						optional
+							_GerenciarInteresses 
+				mandatory
+					_GerenciamentoDaConta 
+						mandatory
+							_AlterarSenha 
+						mandatory
+							_AlterarEmailOuTelefone 
+						optional
+							_DesativarContaTemporariamente 
+						mandatory
+							_ExcluirConta 
+						mandatory
+							_BaixarMeusDados 
+				optional
+					_BemestarDigital 
+						mandatory
+							_PainelDeTempoDeUso 
+						optional
+							_LimiteDiarioDeUso 
+						optional
+							_LembreteDePausa 
+				optional
+					_EconomiaDeDados 
+				optional
+					_CentralDeAjuda 
+						or
+							_PerguntasFrequentes 
+							_RelatarProblema 
+		optional
+			_Acessibilidade 
+				or
+					_DescricaoDeImagens 
+						or
+							_TextoAlternativoManual 
+							_DescricaoAutomatica 
+					_LegendasAutomaticas 
+					_TranscricaoDeAudio 
+					_LeitorDeTela 
+					_AjusteDoTamanhoDaFonte 
+					_AltoContraste 
+					_ReduzirAnimacoes 
+					_NavegacaoPorTeclado 
+		mandatory
+			_TipoDeAcesso 
+				or
+					_Web 
+					_App 
+						or
+							_Android 
+							_IOS 
+constraints
+	_EnviarVideo requires _Video
+	_EnviarImagem requires _Imagem
+	_Figurinhas requires _GIF
+	_MensagemDeVoz requires _Audio
+	_ChatDaComunidade requires _ConversaEmGrupo
+	_AprovarEntrada requires _ComunidadePrivada
+	_NotificacaoPorEmail requires _VerificacaoPorEmail
+	_NotificacaoPush requires _App
+	_SolicitacoesParaSeguir requires _ContaPrivada
+	_ContaProfissional requires _ContaPublica
+	_CodigoPorSMS requires _VerificacaoPorTelefone
+	_NotificacaoPorSMS requires _VerificacaoPorTelefone
+	_NovoSeguidor requires _SeguirUnidirecional
+	_NovaCurtida requires _Curtir
+	_LoginPorBiometria requires _App
+	_QuemPodeComentar requires _Comentar
+	_QuemPodeEnviarMensagens requires _Chat
+	_QuemPodeMarcarOuMencionar requires _Marcacoes
+	_OcultarStatusDeAtividade requires _StatusOnline
+	_FotoDePerfil requires _Imagem
+	_FotoDeCapa requires _Imagem
+	_StoriesArquivados requires _Story
+	_ResponderStory requires _Chat
+	_ArquivarPublicacao requires _PublicacoesArquivadas
+	_SomenteAmigosProximos requires _AmigosProximos
+	_Destaques requires _StoriesArquivados
+	_StoryParaAmigosProximos requires _AmigosProximos
+	_NaoTenhoInteresse requires _PublicacoesRecomendadas
+	_EnviarPorMensagem requires _Chat
+	_CompartilharNoStory requires _Story
+	_CurtirComentario requires _Curtir
+	_TrilhaSonora requires _Audio
+	_EfeitosDeRealidadeAumentada requires _App
+	_PublicacoesCurtidas requires _Curtir
+	_PublicacoesComMarcacao requires _MarcarPessoasNaMidia
+	_DenunciarMensagem requires _Chat
+	_Premoderacao requires _ModeracaoAutomatica
+	_CodigoPorEmail requires _VerificacaoPorEmail
+	_DenunciarComentario requires _Comentar
+	_StickersEGIFs requires _GIF
+	_EdicaoDeVideo requires _Video
+	_Videos requires _Video
+	_SalvarTransmissao requires _VideosLongos
+	_Story requires _Imagem
+	_TranscricaoDeAudio requires _Audio
+	_LegendasAutomaticas requires _Video
+	_Premoderacao excludes _TransmissaoAoVivo
+	_NavegacaoPorTeclado requires _Web
+	_RedefinicaoPorEmail requires _VerificacaoPorEmail
+	_RedefinicaoPorSMS requires _VerificacaoPorTelefone
+	_CadastroPorContaExterna requires _LoginComContaExterna
+	_LoginComContaExterna requires _VinculacaoDeContas
+	_CadastroPorTelefone requires _VerificacaoPorTelefone
+	_Republicar requires _Compartilhar
+	_Moderacao requires _Denunciar
+	_CadastroPorEmail requires _VerificacaoPorEmail
+	_BuscarComunidades requires _Comunidades
+	_BuscarLocais requires _AdicionarLocalizacao
+	_BuscarHashtags requires _Hashtags
+	_InicioDeTransmissaoAoVivo requires _TransmissaoAoVivo
+	_NovaMencao requires _MencionarUsuarios
+	_NovaMensagem requires _Chat
+	_NovoComentario requires _Comentar
+	_EconomiaDeDados requires _App
+	_DescricaoDeImagens requires _Imagem
+	_FiltroDeConteudoSensivel requires _DeteccaoDeConteudoImproprio
+	_GerenciarInteresses requires _EscolherInteresses
